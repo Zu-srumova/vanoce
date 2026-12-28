@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#AEBEDF">
+<title>Vánoce</title>
+<link rel="icon" href="img/darek-cerveny.webp">
+<link rel="stylesheet" href="font/pisma.css">
+<style>
+:root {
+  --nebe: #AEBEDF;
+  --snih: #F8F3EA;
+  --inkoust: #232B45;
+  --papir: #FBF8F1;
+  --jedle: #3F6E3A;
+  --jedle-tmava: #2A4F27;
+  --cervena: #A8242B;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Vollkorn', Georgia, 'Times New Roman', serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--inkoust);
+  background: var(--snih);
+}
+body.bez-posunu { overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+.jen-pro-ctecky {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- úvodní stránka: akvarelové nebe, ruční puntíky, stromeček, dárky ---------- */
+.pokoj {
+  --strom: min(56vh, 114vw, 640px);
+  --darek: calc(var(--strom) * .25);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0 calc(var(--darek) * .45);
+  overflow: hidden;
+  background:
+    radial-gradient(70% 34% at 16% 12%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 30% at 88% 34%, rgba(134, 152, 206, .30), rgba(134, 152, 206, 0) 70%),
+    radial-gradient(80% 30% at 30% 62%, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, var(--nebe) 0%, #C6D2EA 36%, #E6EAF2 68%, var(--snih) 92%);
+}
+.pozadi {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, .15) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, .15) 100%);
+}
+.vlocka {
+  position: absolute;
+  width: calc(var(--strom) * var(--v, .14));
+  height: auto;
+  pointer-events: none;
+  transform: rotate(var(--r, 0deg));
+  opacity: var(--o, .9);
+}
+.pokoj h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 calc(var(--strom) * .025);
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 700;
+  font-size: calc(var(--strom) * .17);
+  line-height: 1;
+  color: var(--cervena);
+  transform: rotate(-3deg);
+  text-align: center;
+}
+.stromek {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: var(--strom);
+  width: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hromadka {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(var(--strom) * -.15);
+}
+.stin {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--darek) * -.2);
+  width: calc(var(--strom) * 1.05);
+  height: calc(var(--darek) * .8);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(96, 112, 164, .42), rgba(96, 112, 164, 0));
+}
+.rada {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.rada + .rada { margin-top: calc(var(--darek) * -.44); }
+.rada.zadni { --meritko: .86; }
+.rada.vlevo { left: calc(var(--darek) * -.2); }
+.rada.vpravo { left: calc(var(--darek) * .2); }
+
+/* Dárek sám na dotyk nereaguje, reaguje jen jeho obrázek oříznutý podle obrysu –
+   průhledné rohy tak nezakrývají dárek, který leží za ním. */
+.darek {
+  position: relative;
+  flex: none;
+  width: var(--darek);
+  margin: 0 calc(var(--darek) * -.13);
+  pointer-events: none;
+}
+.darek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-clip-path: polygon(0% 31.4%, 23.2% 1.5%, 26% 0%, 77% 0%, 100% 31.8%, 100% 43.4%, 96.2% 83.2%, 77.8% 91.8%, 46.4% 100%, 19.8% 91.4%, 2.4% 82.3%);
+  clip-path: polygon(0% 31.4%, 23.2% 1.5%, 26% 0%, 77% 0%, 100% 31.8%, 100% 43.4%, 96.2% 83.2%, 77.8% 91.8%, 46.4% 100%, 19.8% 91.4%, 2.4% 82.3%);
+  transform-origin: 50% 92%;
+  transform: translateY(var(--zdvih, 0px)) rotate(var(--naklon, 0deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1));
+  transition: transform .12s ease-out, filter .25s;
+}
+.darek img:hover { --zdvih: -4px; }
+.darek img:active { --zdvih: 2px; }
+.darek:focus { outline: none; }
+.darek:focus-visible {
+  outline: 3px solid var(--inkoust);
+  outline-offset: -6px;
+  border-radius: 12px;
+}
+.darek.trese img { animation: tres .16s linear 2; }
+.darek.pryc { visibility: hidden; transition: visibility 0s .35s; }
+.darek.pryc img {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(var(--darek) * -.25)) rotate(var(--naklon, 0deg)) scale(calc(var(--meritko, 1) * .55)) scaleX(var(--zrcadlo, 1));
+  transition: transform .35s ease-in, opacity .35s ease-in;
+}
+
+.zvuk-tlacitko {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 22;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(251, 248, 241, .88);
+  color: var(--inkoust);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.zvuk-tlacitko[hidden] { display: none; }
+.zvuk-tlacitko svg { display: block; width: 26px; height: 26px; margin: 0 auto; }
+.zvuk-tlacitko .skrt { display: none; }
+.zvuk-tlacitko.ticho .vlny { display: none; }
+.zvuk-tlacitko.ticho .skrt { display: inline; }
+
+/* ---------- okna: fotka a dopis ---------- */
+.okno {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  padding: 70px 14px 18px;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  background: rgba(30, 38, 66, .93);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.okno[hidden] { display: none; }
+/* nadpis by prozradil odpověď na „Kdo?“, ukáže se až po odemčení */
+body:not(.odemceno) .pokoj h1 { visibility: hidden; }
+.okno.zamek .dopis label { font-size: 1.5rem; line-height: 1.2; }
+.okno.zamek { padding-top: 14px; background: rgba(30, 38, 66, .3); }
+.okno.zamek .okno-obsah { margin-top: 30vh; }
+.okno.zamek .dopis { max-width: 340px; padding: 20px 20px 22px; }
+.okno.zamek .dopis input { margin-bottom: 14px; }
+.okno-obsah {
+  margin: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zavrit {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 21;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--papir);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.fotka {
+  margin: 0;
+  padding: 10px 10px 8px;
+  max-width: 880px;
+  background: var(--papir);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+  transform: rotate(-1.2deg);
+  animation: vyvolat .28s ease-out;
+}
+.fotka img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: calc(100vh - 270px);
+  max-height: calc(100svh - 270px);
+  min-height: 120px;
+  width: auto;
+  height: auto;
+  background: #d9d5cc;
+}
+.fotka figcaption {
+  padding: 8px 6px 2px;
+  text-align: center;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+.fotka figcaption[hidden] { display: none; }
+.poradi {
+  margin: 16px 0 6px;
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: #D5DCF0;
+}
+.tlacitko {
+  display: inline-block;
+  min-height: 54px;
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--jedle);
+  box-shadow: 0 4px 0 var(--jedle-tmava);
+  color: var(--papir);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tlacitko:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--jedle-tmava); }
+.tlacitko[disabled] { opacity: .6; cursor: default; }
+.tlacitko:focus-visible, .zavrit:focus-visible, .zvuk-tlacitko:focus-visible {
+  outline: 3px solid #F2C94C;
+  outline-offset: 3px;
+}
+.dopis {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 24px 26px;
+  background: var(--papir);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+  animation: vyvolat .28s ease-out;
+}
+.dopis h2 {
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+.dopis p { margin: 0 0 14px; white-space: pre-line; }
+.dopis .podpis {
+  margin: -2px 0 20px;
+  text-align: right;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.dopis .podpis:empty, .dopis h2:empty { display: none; }
+.dopis [hidden] { display: none; }
+.dopis label { display: block; margin-bottom: 6px; font-weight: 600; }
+.dopis input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--inkoust);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1.25rem;
+}
+.dopis input:focus-visible { outline: 3px solid var(--jedle); outline-offset: 2px; }
+.dopis .napoveda { margin: 8px 0 16px; font-size: 1rem; }
+.dopis .napoveda:empty { display: none; }
+.dopis .hlaseni { margin: 12px 0 0; font-weight: 600; color: var(--cervena); }
+.dopis .hlaseni:empty { display: none; }
+.soubory { list-style: none; margin: 0; padding: 0; }
+.soubory li { margin: 0 0 14px; }
+.soubory .tlacitko { display: block; overflow-wrap: anywhere; }
+.soubory small { display: block; font-weight: 400; font-size: .95rem; opacity: .9; }
+
+@keyframes tres {
+  0%, 100% { transform: rotate(var(--naklon, 0deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1)); }
+  25% { transform: rotate(calc(var(--naklon, 0deg) - 8deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1)); }
+  75% { transform: rotate(calc(var(--naklon, 0deg) + 8deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1)); }
+}
+@keyframes vyvolat {
+  from { opacity: 0; transform: scale(.93) rotate(-1.2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="pokoj" id="pokoj">
+  <img class="pozadi" src="img/pozadi.svg" alt="">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:6%; top:7%; --v:.17; --r:-8deg">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:5%; top:27%; --v:.14; --r:14deg">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:3%; top:46%; --v:.10; --r:22deg; --o:.75">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:13%; top:5%; --v:.08; --r:-20deg; --o:.7">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:2%; top:58%; --v:.09; --r:5deg; --o:.65">
+
+  <h1 id="nadpis"></h1>
+  <img class="stromek" src="img/stromek.webp" alt="Vánoční stromeček" draggable="false">
+  <div class="hromadka">
+    <div class="stin" aria-hidden="true"></div>
+    <div id="darky"></div>
+  </div>
+  <p class="jen-pro-ctecky" id="stav" role="status"></p>
+</main>
+
+<audio id="zvuk" loop preload="auto"></audio>
+<button type="button" class="zvuk-tlacitko" id="zvuk-tlacitko" aria-label="Vypnout zvuk" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>
+    <g class="vlny"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></g>
+    <g class="skrt"><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></g>
+  </svg>
+</button>
+
+<!-- zámek celé stránky -->
+<div class="okno zamek" id="okno-zamek" role="dialog" aria-modal="true" aria-label="Zámek stránky" hidden>
+  <div class="okno-obsah">
+    <form class="dopis" id="zamek-formular" novalidate>
+      <label for="zamek-heslo">Kdo?</label>
+      <input id="zamek-heslo" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button type="submit" class="tlacitko" id="zamek-odemknout">Odemknout</button>
+      <p class="hlaseni" id="zamek-hlaseni" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<!-- okno s fotkou -->
+<div class="okno" id="okno-fotka" role="dialog" aria-modal="true" aria-label="Fotka z dárku" hidden>
+  <button type="button" class="zavrit" data-zavrit aria-label="Zavřít">×</button>
+  <div class="okno-obsah">
+    <figure class="fotka">
+      <img id="fotka-obrazek" alt="">
+      <figcaption id="fotka-popisek"></figcaption>
+    </figure>
+    <p class="poradi" id="fotka-poradi"></p>
+    <button type="button" class="tlacitko" id="fotka-dal"></button>
+  </div>
+</div>
+
+<!-- okno s poukazem -->
+<div class="okno" id="okno-darek" role="dialog" aria-modal="true" aria-label="Tvůj dárek" hidden>
+  <button type="button" class="zavrit" data-zavrit aria-label="Zavřít">×</button>
+  <div class="okno-obsah">
+    <div class="dopis">
+      <h2 id="darek-nadpis"></h2>
+      <p id="darek-text"></p>
+      <p class="podpis" id="darek-podpis"></p>
+
+      <button type="button" class="tlacitko" id="darek-tlacitko"></button>
+
+      <form id="darek-formular" hidden novalidate>
+        <label for="heslo">Heslo</label>
+        <input id="heslo" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <p class="napoveda" id="darek-napoveda"></p>
+        <button type="submit" class="tlacitko" id="darek-odemknout">Odemknout</button>
+      </form>
+
+      <div id="darek-hotovo" hidden>
+        <p id="darek-odemceno"></p>
+        <ul class="soubory" id="darek-soubory"></ul>
+      </div>
+
+      <p class="hlaseni" id="darek-hlaseni" role="alert"></p>
+    </div>
+  </div>
+</div>
+
+<script src="nastaveni.js"></script>
+<script src="sifra.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var N = window.NASTAVENI;
+  var T = null;                        /* texty – jsou zamčené, načtou se až po odemčení */
+  var P = null;
+  var DARKY = [];                      /* jedna fotka s hláškou na dárek */
+  var POCET = N.pocetDarku;            /* dárků pod stromečkem: fotky + poukaz */
+  var OBRAZKY = N.obrazkyDarku && N.obrazkyDarku.length ? N.obrazkyDarku : ['img/darek-cerveny.webp'];
+  var KLIC_HESLA = 'vanoce-heslo-webu';
+  var NAKLONY = [-5, 3, -2, 6, -4, 2, 5, -3, 4, -6];
+
+  function $(id) { return document.getElementById(id); }
+
+  var elDarky = $('darky');
+  var elStav = $('stav');
+  var prvky = [];
+  var rozbaleno = 0;                   /* kolik dárků už zmizelo; po obnovení stránky zase nula */
+  var fotky = null;                    /* odemčené fotky: název -> adresa obrázku v paměti */
+  var zamestnano = false;
+  var posledniFokus = null;
+
+  /* ---------- texty (až po odemčení) ---------- */
+  function nastavTexty(bajty) {
+    T = JSON.parse(new TextDecoder().decode(bajty));
+    P = T.poukaz;
+    DARKY = T.fotky.map(function (f) { return { fotky: [f] }; });
+    $('nadpis').textContent = T.nadpis;
+    document.title = T.nadpis;
+    $('darek-nadpis').textContent = P.nadpis || '';
+    $('darek-text').textContent = P.text;
+    $('darek-podpis').textContent = P.podpis || '';
+    $('darek-tlacitko').textContent = P.tlacitko;
+    $('darek-napoveda').textContent = P.napoveda || '';
+    $('darek-odemceno').textContent = P.odemceno;
+  }
+
+  /* ---------- načítání zamčených souborů ---------- */
+  var skripty = {};
+  function nactiSkript(src, promenna) {
+    if (window[promenna]) return Promise.resolve(window[promenna]);
+    if (!skripty[src]) {
+      skripty[src] = new Promise(function (ok, chyba) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = function () {
+          if (window[promenna]) ok(window[promenna]);
+          else chyba(new Error('prazdne'));
+        };
+        s.onerror = function () {
+          delete skripty[src];
+          if (s.parentNode) s.parentNode.removeChild(s);
+          chyba(new Error('nacteni'));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    return skripty[src];
+  }
+  /* Odemkne zamčený soubor heslem. Když to nevyjde, vrátí { nacteno: true/false },
+     aby šlo rozlišit špatné heslo od výpadku připojení. */
+  function odemkniSoubor(src, promenna, heslo) {
+    var nacteno = false;
+    return nactiSkript(src, promenna)
+      .then(function (zamcene) { nacteno = true; return Sifra.odemkni(zamcene, heslo); })
+      .catch(function () { return Promise.reject({ nacteno: nacteno }); });
+  }
+  function hlaska(nacteno) {
+    return nacteno
+      ? 'Tohle heslo nesedí. Zkus to znovu – na velkých písmenech, háčcích ani mezerách nezáleží.'
+      : 'Nepodařilo se to načíst. Zkontroluj připojení k internetu a zkus to znovu.';
+  }
+  var NEUMI = 'Tenhle prohlížeč stránku odemknout neumí. Otevři ji v Chromu nebo v Safari.';
+
+  /* ---------- hromádka dárků: řady přes sebe, zadní menší ---------- */
+  function rozdelDoRad(n) {
+    var rad = n <= 3 ? 1 : n <= 8 ? 2 : Math.ceil(n / 4);
+    var pocty = [];
+    var zbyva = n;
+    for (var r = 0; r < rad; r++) {
+      var kolik = Math.floor(zbyva / (rad - r));
+      pocty.push(kolik);
+      zbyva -= kolik;
+    }
+    return pocty;                      /* odzadu dopředu, vepředu je jich nejvíc */
+  }
+
+  (function postavHromadku() {
+    var pocty = rozdelDoRad(POCET);
+    var i = 0;
+    pocty.forEach(function (kolik, r) {
+      var rada = document.createElement('div');
+      var zadni = r < pocty.length - 1;
+      rada.className = 'rada' + (zadni ? ' zadni ' + ((pocty.length - r) % 2 ? 'vlevo' : 'vpravo') : '');
+      for (var k = 0; k < kolik; k++, i++) rada.appendChild(vyrobDarek(i, r));
+      elDarky.appendChild(rada);
+    });
+  })();
+
+  function vyrobDarek(i, rada) {
+    var d = document.createElement('div');
+    d.className = 'darek';
+    d.setAttribute('role', 'button');
+    d.setAttribute('aria-label', 'Dárek ' + (i + 1));
+    d.tabIndex = 0;
+    d.style.setProperty('--naklon', NAKLONY[i % NAKLONY.length] + 'deg');
+    d.style.setProperty('--zrcadlo', i % 2 ? '-1' : '1');
+    var img = document.createElement('img');
+    img.src = OBRAZKY[(i + rada) % OBRAZKY.length];
+    img.alt = '';
+    img.draggable = false;
+    d.appendChild(img);
+    d.addEventListener('click', function () { rozbal(i); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rozbal(i); }
+    });
+    prvky.push(d);
+    return d;
+  }
+
+  function zabalene() {
+    return prvky.filter(function (d) { return !d.classList.contains('pryc'); });
+  }
+  function ohlasStav() {
+    elStav.textContent = 'Pod stromečkem zbývá dárků: ' + zabalene().length;
+  }
+
+  function zatres(el, potom) {
+    el.classList.remove('trese');
+    void el.offsetWidth;
+    el.classList.add('trese');
+    setTimeout(function () {
+      el.classList.remove('trese');
+      if (potom) potom();
+    }, 340);
+  }
+
+  /* Na pořadí nezáleží: fotky jdou za sebou tak, jak jsou v nastavení,
+     rozbalený dárek zmizí a v tom, který zbyde poslední, je poukaz. */
+  function rozbal(i) {
+    var d = prvky[i];
+    if (!fotky || zamestnano || otevreneOkno() || d.classList.contains('pryc')) return;
+    zamestnano = true;
+    zatres(d, function () {
+      zamestnano = false;
+      if (rozbaleno < DARKY.length) {
+        posledniFokus = null;
+        ukazFotku(rozbaleno, 0);
+        rozbaleno++;
+        d.classList.add('pryc');
+        d.tabIndex = -1;
+        d.setAttribute('aria-hidden', 'true');
+        ohlasStav();
+      } else {
+        posledniFokus = d;             /* poslední dárek zůstává ležet, dá se k němu vrátit */
+        ukazPoukaz();
+      }
+    });
+  }
+
+  /* Občas se jeden dárek zavrtí – místo textu „klepni na dárek“. */
+  var klidnyPohyb = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!klidnyPohyb) {
+    setInterval(function () {
+      if (!fotky || zamestnano || otevreneOkno() || document.hidden) return;
+      var z = zabalene();
+      if (z.length) zatres(z[Math.floor(Math.random() * z.length)]);
+    }, 3600);
+  }
+
+  /* ---------- okna obecně ---------- */
+  function otevri(okno, fokus) {
+    okno.hidden = false;
+    okno.scrollTop = 0;
+    document.body.classList.add('bez-posunu');
+    $('pokoj').setAttribute('aria-hidden', 'true');
+    if (fokus) fokus.focus();
+  }
+  function zavri(okno) {
+    okno.hidden = true;
+    document.body.classList.remove('bez-posunu');
+    $('pokoj').removeAttribute('aria-hidden');
+    if (posledniFokus) posledniFokus.focus({ preventScroll: true });
+  }
+  function otevreneOkno() {
+    var okna = document.querySelectorAll('.okno');
+    for (var i = 0; i < okna.length; i++) if (!okna[i].hidden) return okna[i];
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.okno:not(.zamek)'), function (okno) {
+    okno.addEventListener('click', function (e) {
+      if (e.target === okno || e.target.classList.contains('okno-obsah') || e.target.hasAttribute('data-zavrit')) zavri(okno);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    var okno = otevreneOkno();
+    if (!okno) return;
+    if (e.key === 'Escape' && !okno.classList.contains('zamek')) { zavri(okno); return; }
+    if (e.key === 'Tab') {
+      var moznosti = okno.querySelectorAll('button:not([disabled]), a[href], input');
+      var viditelne = Array.prototype.filter.call(moznosti, function (p) { return p.offsetParent !== null; });
+      if (!viditelne.length) return;
+      var prvni = viditelne[0];
+      var posl = viditelne[viditelne.length - 1];
+      if (e.shiftKey && document.activeElement === prvni) { e.preventDefault(); posl.focus(); }
+      else if (!e.shiftKey && document.activeElement === posl) { e.preventDefault(); prvni.focus(); }
+    }
+  });
+
+
+  /* ---------- zvuk na pozadí ve smyčce ---------- */
+  var zvuk = $('zvuk');
+  var zvukTlacitko = $('zvuk-tlacitko');
+  var zvukPripraven = false;
+  var zvukZapnuty = true;
+  var TICHO = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+
+  /* Prohlížeče pustí zvuk jen po klepnutí. Tohle se volá přímo při klepnutí na „Odemknout“:
+     přehraje desetinu vteřiny ticha, aby šel skutečný zvuk spustit hned po odemčení. */
+  function povolZvuk() {
+    if (zvukPripraven) return;
+    try {
+      zvuk.src = TICHO;
+      var p = zvuk.play();
+      if (p && p.catch) p.catch(function () { /* nevadí, zkusí se znovu při dalším klepnutí */ });
+    } catch (e) { /* nevadí */ }
+  }
+  function hraj() {
+    if (!zvukPripraven || !zvukZapnuty || document.hidden) return;
+    var p = zvuk.play();
+    if (p && p.catch) p.catch(function () { /* začne s dalším klepnutím */ });
+  }
+  function pripravZvuk() {
+    if (!T.zvuk || !fotky[T.zvuk]) return;
+    zvuk.src = fotky[T.zvuk];
+    zvuk.volume = typeof N.hlasitost === 'number' ? N.hlasitost : .7;
+    zvukPripraven = true;
+    zvukTlacitko.hidden = false;
+    hraj();
+  }
+  zvukTlacitko.addEventListener('click', function () {
+    zvukZapnuty = !zvukZapnuty;
+    zvukTlacitko.classList.toggle('ticho', !zvukZapnuty);
+    zvukTlacitko.setAttribute('aria-label', zvukZapnuty ? 'Vypnout zvuk' : 'Zapnout zvuk');
+    if (zvukZapnuty) hraj(); else zvuk.pause();
+  });
+  /* když prohlížeč zvuk hned nepustil (třeba po obnovení stránky), rozehraje se s prvním klepnutím */
+  ['pointerdown', 'keydown'].forEach(function (udalost) {
+    document.addEventListener(udalost, function (e) {
+      if (zvuk.paused && !(e.target && e.target.closest && e.target.closest('.zvuk-tlacitko'))) hraj();
+    }, true);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) zvuk.pause(); else hraj();
+  });
+
+  /* ---------- zámek celé stránky ---------- */
+  var oknoZamek = $('okno-zamek');
+  var zamekHlaseni = $('zamek-hlaseni');
+  var zamekTlacitko = $('zamek-odemknout');
+
+  function odemkniWeb(heslo) {
+    return odemkniSoubor('zamcene-fotky.js', 'ZAMCENE_FOTKY', heslo).then(function (soubory) {
+      fotky = {};
+      soubory.forEach(function (s) {
+        if (s.nazev === 'nastaveni.json') nastavTexty(s.bajty);
+        else fotky[s.nazev] = URL.createObjectURL(new Blob([s.bajty], { type: s.typ || 'image/jpeg' }));
+      });
+      /* heslo ke stránce si prohlížeč zapamatuje, ať ho babička nepíše při každém otevření */
+      try { localStorage.setItem(KLIC_HESLA, heslo); } catch (e) { /* nevadí */ }
+      document.body.classList.add('odemceno');
+      ohlasStav();
+      pripravZvuk();
+    });
+  }
+
+  $('zamek-formular').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var heslo = $('zamek-heslo').value;
+    if (!Sifra.normalizuj(heslo)) {
+      zamekHlaseni.textContent = 'Napiš odpověď do políčka nahoře.';
+      $('zamek-heslo').focus();
+      return;
+    }
+    if (!Sifra.podporovano) { zamekHlaseni.textContent = NEUMI; return; }
+    zamekHlaseni.textContent = '';
+    zamekTlacitko.disabled = true;
+    zamekTlacitko.textContent = 'Odemykám…';
+    povolZvuk();
+    odemkniWeb(heslo)
+      .then(function () {
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        zavri(oknoZamek);
+      }, function (proc) {
+        zamekHlaseni.textContent = proc.nacteno ? 'To není ono. Zkus to znovu – na velkých písmenech ani háčcích nezáleží.' : hlaska(false);
+        if (proc.nacteno) $('zamek-heslo').select();
+      })
+      .then(function () {
+        zamekTlacitko.disabled = false;
+        zamekTlacitko.textContent = 'Odemknout';
+      });
+  });
+
+  (function start() {
+    var ulozene = null;
+    if (/[?&]znovu\b/.test(location.search)) {          /* ?znovu na konci adresy heslo zapomene */
+      try { localStorage.removeItem(KLIC_HESLA); } catch (e) { /* nevadí */ }
+      if (history.replaceState) history.replaceState(null, '', location.pathname);
+    }
+    try { ulozene = localStorage.getItem(KLIC_HESLA); } catch (e) { /* nevadí */ }
+    nactiSkript('zamcene-fotky.js', 'ZAMCENE_FOTKY').catch(function () { /* ohlásí se při odemykání */ });
+    if (ulozene && Sifra.podporovano) {
+      odemkniWeb(ulozene).catch(function () { otevri(oknoZamek, null); });
+    } else {
+      otevri(oknoZamek, null);
+    }
+  })();
+
+  /* ---------- fotka ---------- */
+  var oknoFotka = $('okno-fotka');
+  var aktualni = { sada: 0, k: 0 };
+
+  function ukazFotku(sada, k) {
+    aktualni = { sada: sada, k: k };
+    var sadaFotek = DARKY[sada].fotky;
+    var f = sadaFotek[k];
+    var obrazek = $('fotka-obrazek');
+    obrazek.removeAttribute('src');
+    obrazek.src = fotky[f.soubor] || f.soubor;
+    obrazek.alt = f.popisek || 'Fotka z dárku';
+    var popisek = $('fotka-popisek');
+    popisek.textContent = f.popisek || '';
+    popisek.hidden = !f.popisek;
+    $('fotka-poradi').textContent = sadaFotek.length > 1 ? 'Fotka ' + (k + 1) + ' ze ' + sadaFotek.length : '';
+    $('fotka-dal').textContent = k < sadaFotek.length - 1 ? 'Další fotka' : 'Zpátky ke stromečku';
+    if (oknoFotka.hidden) otevri(oknoFotka, $('fotka-dal'));
+    else oknoFotka.scrollTop = 0;
+  }
+  $('fotka-dal').addEventListener('click', function () {
+    var sadaFotek = DARKY[aktualni.sada].fotky;
+    if (aktualni.k < sadaFotek.length - 1) ukazFotku(aktualni.sada, aktualni.k + 1);
+    else zavri(oknoFotka);
+  });
+
+  /* ---------- poukaz ---------- */
+  var oknoDarek = $('okno-darek');
+  var formular = $('darek-formular');
+  var hlaseni = $('darek-hlaseni');
+  var odemknout = $('darek-odemknout');
+  var odemcene = false;
+
+  function ukazPoukaz() {
+    hlaseni.textContent = '';
+    otevri(oknoDarek, odemcene ? oknoDarek.querySelector('.soubory a') : (formular.hidden ? $('darek-tlacitko') : $('heslo')));
+    nactiSkript('zamceny-poukaz.js', 'ZAMCENY_POUKAZ').catch(function () { /* ohlásí se při odemykání */ });
+  }
+
+  $('darek-tlacitko').addEventListener('click', function () {
+    $('darek-tlacitko').hidden = true;
+    formular.hidden = false;
+    $('heslo').focus();
+  });
+
+  function velikost(bajty) {
+    if (bajty < 1024 * 1024) return Math.max(1, Math.round(bajty / 1024)) + ' kB';
+    return (bajty / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+  }
+
+  function ukazSoubory(soubory) {
+    var seznam = $('darek-soubory');
+    seznam.textContent = '';
+    soubory.forEach(function (s) {
+      var blob = new Blob([s.bajty], { type: s.typ || 'application/octet-stream' });
+      var a = document.createElement('a');
+      a.className = 'tlacitko';
+      a.href = URL.createObjectURL(blob);
+      a.download = s.nazev;
+      a.textContent = 'Stáhnout ' + s.nazev;
+      var m = document.createElement('small');
+      m.textContent = velikost(s.bajty.length);
+      a.appendChild(m);
+      var li = document.createElement('li');
+      li.appendChild(a);
+      seznam.appendChild(li);
+    });
+    odemcene = true;
+    formular.hidden = true;
+    $('darek-hotovo').hidden = false;
+    hlaseni.textContent = '';
+    var prvni = seznam.querySelector('a');
+    if (prvni) prvni.focus();
+  }
+
+  formular.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var heslo = $('heslo').value;
+    if (!Sifra.normalizuj(heslo)) {
+      hlaseni.textContent = 'Napiš heslo do políčka nahoře.';
+      $('heslo').focus();
+      return;
+    }
+    if (!Sifra.podporovano) { hlaseni.textContent = NEUMI; return; }
+    hlaseni.textContent = '';
+    odemknout.disabled = true;
+    odemknout.textContent = 'Odemykám…';
+    odemkniSoubor('zamceny-poukaz.js', 'ZAMCENY_POUKAZ', heslo)
+      .then(ukazSoubory, function (proc) {
+        hlaseni.textContent = hlaska(proc.nacteno);
+        if (proc.nacteno) $('heslo').select();
+      })
+      .then(function () {
+        odemknout.disabled = false;
+        odemknout.textContent = 'Odemknout';
+      });
+  });
+})();
+</script>
+</body>
+</html>
