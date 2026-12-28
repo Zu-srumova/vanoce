@@ -311,7 +311,9 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
   font-size: 1.9rem;
   line-height: 1.1;
 }
-.dopis .podpis:empty, .dopis h2:empty { display: none; }
+.dopis .podpis:empty, .dopis h2:empty, #darek-odemceno:empty { display: none; }
+.dopis .odkaz a { color: var(--jedle); font-weight: 600; text-underline-offset: 3px; }
+.dopis .odkaz a:focus-visible { outline: 3px solid var(--jedle); outline-offset: 3px; }
 .dopis [hidden] { display: none; }
 .dopis label { display: block; margin-bottom: 6px; font-weight: 600; }
 .dopis input {
@@ -331,7 +333,6 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
 .soubory { list-style: none; margin: 0; padding: 0; }
 .soubory li { margin: 0 0 14px; }
 .soubory .tlacitko { display: block; overflow-wrap: anywhere; }
-.soubory small { display: block; font-weight: 400; font-size: .95rem; opacity: .9; }
 
 @keyframes tres {
   0%, 100% { transform: rotate(var(--naklon, 0deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1)); }
@@ -406,6 +407,7 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
     <div class="dopis">
       <h2 id="darek-nadpis"></h2>
       <p id="darek-text"></p>
+      <p class="odkaz" id="darek-odkaz" hidden><a target="_blank" rel="noopener"></a></p>
       <p class="podpis" id="darek-podpis"></p>
 
       <button type="button" class="tlacitko" id="darek-tlacitko"></button>
@@ -462,9 +464,15 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
     $('darek-nadpis').textContent = P.nadpis || '';
     $('darek-text').textContent = P.text;
     $('darek-podpis').textContent = P.podpis || '';
+    if (P.odkaz && /^https:\/\//.test(P.odkaz.url)) {
+      var a = $('darek-odkaz').querySelector('a');
+      a.href = P.odkaz.url;
+      a.textContent = P.odkaz.text || P.odkaz.url;
+      $('darek-odkaz').hidden = false;
+    }
     $('darek-tlacitko').textContent = P.tlacitko;
     $('darek-napoveda').textContent = P.napoveda || '';
-    $('darek-odemceno').textContent = P.odemceno;
+    $('darek-odemceno').textContent = P.odemceno || '';
   }
 
   /* ---------- načítání zamčených souborů ---------- */
@@ -793,11 +801,6 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
     $('heslo').focus();
   });
 
-  function velikost(bajty) {
-    if (bajty < 1024 * 1024) return Math.max(1, Math.round(bajty / 1024)) + ' kB';
-    return (bajty / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
-  }
-
   function ukazSoubory(soubory) {
     var seznam = $('darek-soubory');
     seznam.textContent = '';
@@ -807,10 +810,7 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
       a.className = 'tlacitko';
       a.href = URL.createObjectURL(blob);
       a.download = s.nazev;
-      a.textContent = 'Stáhnout ' + s.nazev;
-      var m = document.createElement('small');
-      m.textContent = velikost(s.bajty.length);
-      a.appendChild(m);
+      a.textContent = s.nazev.replace(/\.[a-z0-9]+$/i, '');   /* na tlačítku jen název bez přípony */
       var li = document.createElement('li');
       li.appendChild(a);
       seznam.appendChild(li);
