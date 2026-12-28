@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#AEBEDF">
 <title>Vánoce</title>
-<link rel="icon" href="img/darek-cerveny.webp">
+<link rel="icon" href="img/darek-1.webp">
 <link rel="stylesheet" href="font/pisma.css">
 <style>
 :root {
@@ -57,17 +57,6 @@ button, input { font: inherit; color: inherit; }
     radial-gradient(60% 30% at 88% 34%, rgba(134, 152, 206, .30), rgba(134, 152, 206, 0) 70%),
     radial-gradient(80% 30% at 30% 62%, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 70%),
     linear-gradient(180deg, var(--nebe) 0%, #C6D2EA 36%, #E6EAF2 68%, var(--snih) 92%);
-}
-.pozadi {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, .15) 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 55%, rgba(0, 0, 0, .15) 100%);
 }
 .vlocka {
   position: absolute;
@@ -142,8 +131,6 @@ button, input { font: inherit; color: inherit; }
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
-  -webkit-clip-path: polygon(0% 31.4%, 23.2% 1.5%, 26% 0%, 77% 0%, 100% 31.8%, 100% 43.4%, 96.2% 83.2%, 77.8% 91.8%, 46.4% 100%, 19.8% 91.4%, 2.4% 82.3%);
-  clip-path: polygon(0% 31.4%, 23.2% 1.5%, 26% 0%, 77% 0%, 100% 31.8%, 100% 43.4%, 96.2% 83.2%, 77.8% 91.8%, 46.4% 100%, 19.8% 91.4%, 2.4% 82.3%);
   transform-origin: 50% 92%;
   transform: translateY(var(--zdvih, 0px)) rotate(var(--naklon, 0deg)) scale(var(--meritko, 1)) scaleX(var(--zrcadlo, 1));
   transition: transform .12s ease-out, filter .25s;
@@ -350,12 +337,22 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
 <body>
 
 <main class="pokoj" id="pokoj">
-  <img class="pozadi" src="img/pozadi.svg" alt="">
-  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:6%; top:7%; --v:.17; --r:-8deg">
-  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:5%; top:27%; --v:.14; --r:14deg">
-  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:3%; top:46%; --v:.10; --r:22deg; --o:.75">
-  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:13%; top:5%; --v:.08; --r:-20deg; --o:.7">
-  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:2%; top:58%; --v:.09; --r:5deg; --o:.65">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:6%; top:7%; --v:0.17; --r:-8deg; --o:0.9">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:5%; top:27%; --v:0.14; --r:14deg; --o:0.9">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:8%; top:53%; --v:0.1; --r:22deg; --o:0.75">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:13%; top:5%; --v:0.08; --r:-20deg; --o:0.7">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:2%; top:58%; --v:0.09; --r:5deg; --o:0.65">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:30%; top:2%; --v:0.07; --r:30deg; --o:0.6">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:9%; top:68%; --v:0.07; --r:-14deg; --o:0.55">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:20%; top:25%; --v:0.06; --r:10deg; --o:0.6">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:21%; top:41%; --v:0.055; --r:-25deg; --o:0.55">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:1%; top:13%; --v:0.11; --r:40deg; --o:0.8">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:23%; top:40%; --v:0.05; --r:-5deg; --o:0.5">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:-5%; top:31%; --v:0.2; --r:18deg; --o:0.85">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:31%; top:1%; --v:0.05; --r:0deg; --o:0.5">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:16%; top:70%; --v:0.06; --r:33deg; --o:0.5">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="right:-3%; top:42%; --v:0.12; --r:-12deg; --o:0.75">
+  <img class="vlocka" src="img/vlocka.webp" alt="" style="left:2%; top:20%; --v:0.045; --r:15deg; --o:0.5">
 
   <h1 id="nadpis"></h1>
   <img class="stromek" src="img/stromek.webp" alt="Vánoční stromeček" draggable="false">
@@ -440,7 +437,7 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
   var P = null;
   var DARKY = [];                      /* jedna fotka s hláškou na dárek */
   var POCET = N.pocetDarku;            /* dárků pod stromečkem: fotky + poukaz */
-  var OBRAZKY = N.obrazkyDarku && N.obrazkyDarku.length ? N.obrazkyDarku : ['img/darek-cerveny.webp'];
+  var OBRAZKY = N.obrazkyDarku;
   var KLIC_HESLA = 'vanoce-heslo-webu';
   var NAKLONY = [-5, 3, -2, 6, -4, 2, 5, -3, 4, -6];
 
@@ -544,9 +541,13 @@ body:not(.odemceno) .pokoj h1 { visibility: hidden; }
     d.setAttribute('aria-label', 'Dárek ' + (i + 1));
     d.tabIndex = 0;
     d.style.setProperty('--naklon', NAKLONY[i % NAKLONY.length] + 'deg');
-    d.style.setProperty('--zrcadlo', i % 2 ? '-1' : '1');
     var img = document.createElement('img');
-    img.src = OBRAZKY[(i + rada) % OBRAZKY.length];
+    var obrazek = OBRAZKY[i % OBRAZKY.length];
+    img.src = obrazek.src;
+    if (obrazek.obrys) {
+      img.style.webkitClipPath = obrazek.obrys;
+      img.style.clipPath = obrazek.obrys;
+    }
     img.alt = '';
     img.draggable = false;
     d.appendChild(img);
